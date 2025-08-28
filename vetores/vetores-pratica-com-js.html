@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+<h1>Google Charts</h1>
+<form>
+	<label>Valor de X</label>
+	<input type="number" id="v1"/>
+	<a href="#" onclick="executar()">executar</a>
+</form>
+<div id="chart_div"></div>
+<div id="media"></div>
+
+<script src="jsexterno.js"></script>
+<script>
+const executar = () => {
+	const x = Number(document.getElementById("v1").value);
+	addValor(x); // precisa existir no jsexterno.js
+
+	google.charts.load('current', {packages: ['corechart', 'line']});
+	google.charts.setOnLoadCallback(drawBasic); // precisa existir no jsexterno.js
+
+	document.getElementById("media").innerHTML = `Média: ${media()}`; // precisa existir no jsexterno.js
+}
+</script>
+</body>
+</html>
